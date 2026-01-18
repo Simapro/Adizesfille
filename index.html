@@ -1,0 +1,38 @@
+@media print{
+  @page{ size:A4; margin:0; }
+
+  html, body{
+    width:210mm;
+    height:297mm;
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff;
+  }
+
+  .page{
+    max-width:none;
+    margin:0;
+    padding:0;
+  }
+
+  /* העטיפה היא A4 מלא */
+  .print-wrap{
+    width:210mm;
+    height:297mm;
+    overflow:hidden;          /* לא יגלוש לעמוד 2 */
+    position:relative;
+  }
+
+  /* כאן הקסם: סקייל עדין רק בהדפסה */
+  .sheet{
+    width:210mm;
+    height:297mm;
+    border-radius:0;
+    overflow:hidden;
+    transform: scale(0.96);   /* <— אם עדיין לא נכנס, שימי 0.95 */
+    transform-origin: top right;
+  }
+
+  /* כיבוי כתובות אחרי לינקים */
+  a[href]:after{ content:"" !important; }
+}
